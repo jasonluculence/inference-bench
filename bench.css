@@ -1,0 +1,45 @@
+body {
+  --bg: #f6f5f0;
+  --accent: #b44419;
+  --ink: #2c2a27;
+  --soft: #f3f1eb;
+  --line: #dfdcd4;
+  --card: #fffefa;
+}
+.bars,
+.graph {
+  display: grid;
+  grid-template-columns: 60px minmax(0, 1fr);
+  align-items: center;
+  gap: 20px;
+}
+.graph {
+  grid-template-columns: minmax(0, 1fr) 130px;
+  text-align: right;
+  gap: 8px;
+}
+.track {
+  height: 19px;
+}
+.graph span {
+  font-size: 12px;
+}
+th {
+  position: sticky;
+  top: 0;
+}
+h1 {
+  font-family: Georgia, serif;
+  letter-spacing: -1px;
+}
+.metric strong {
+  font-size: clamp(19px, 2.1vw, 29px);
+}
+@media (max-width: 500px) {
+  .graph {
+    grid-template-columns: 1fr;
+  }
+  .bars {
+    gap: 10px;
+  }
+}

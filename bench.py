@@ -1,4 +1,5 @@
 """Measure first visible content and completion throughput with raw samples."""
+
 import argparse
 import json
 import math
@@ -36,17 +37,26 @@ def stream(lines):
 
 
 def remote(port, model, prompt, limit):
-    payload = {"model": model, "max_tokens": limit, "temperature": 0, "stream": True,
-               "stream_options": {"include_usage": True},
-               "messages": [{"role": "user", "content": prompt}]}
-    req = Request(f"http://127.0.0.1:{port}/v1/chat/completions",
-                  json.dumps(payload).encode(), {"Content-Type": "application/json"})
+    payload = {
+        "model": model,
+        "max_tokens": limit,
+        "temperature": 0,
+        "stream": True,
+        "stream_options": {"include_usage": True},
+        "messages": [{"role": "user", "content": prompt}],
+    }
+    req = Request(
+        f"http://127.0.0.1:{port}/v1/chat/completions",
+        json.dumps(payload).encode(),
+        {"Content-Type": "application/json"},
+    )
     with urlopen(req, timeout=90) as response:
         yield from stream(response)
 
 
 class Bigram:
     """Tiny character predictor for offline harness checks."""
+
     def __init__(self, corpus):
         self.table = {}
         for x, y in zip(corpus, corpus[1:]):
@@ -72,16 +82,23 @@ def measure(source, clock=time.perf_counter):
     end = clock()
     if first is None or not count:
         raise ValueError("No visible output or usage")
-    return {"first_ms": (first-start)*1000, "total_ms": (end-start)*1000, "tokens": count}
+    return {
+        "first_ms": (first - start) * 1000,
+        "total_ms": (end - start) * 1000,
+        "tokens": count,
+    }
 
 
 def summarize(rows, elapsed):
-    result = {"tokens_per_second": sum(r["tokens"] for r in rows)/elapsed,
-              "wall_seconds": elapsed, "samples": rows}
+    result = {
+        "tokens_per_second": sum(r["tokens"] for r in rows) / elapsed,
+        "wall_seconds": elapsed,
+        "samples": rows,
+    }
     for key in ("first_ms", "total_ms"):
         values = sorted(row[key] for row in rows)
         for p in (50, 95):
-            result[f"p{p}_{key}"] = values[math.ceil(len(rows)*p/100)-1]
+            result[f"p{p}_{key}"] = values[math.ceil(len(rows) * p / 100) - 1]
     return result
 
 
@@ -90,7 +107,7 @@ def run(source, parallel, requests):
         list(pool.map(lambda _: measure(source), range(parallel)))
         start = time.perf_counter()
         rows = list(pool.map(lambda _: measure(source), range(requests)))
-        return summarize(rows, time.perf_counter()-start)
+        return summarize(rows, time.perf_counter() - start)
 
 
 if __name__ == "__main__":
@@ -111,10 +128,17 @@ if __name__ == "__main__":
             return remote(args.port, args.model, args.prompt, args.limit)
         return demo.generate(args.prompt, args.limit)
 
-    print(json.dumps({
-        "backend": "chat-sse" if args.model else "character-bigram-demo",
-        "unit": "reported completion tokens" if args.model else "characters",
-        "python": platform.python_version(), "system": platform.system(),
-        "machine": platform.machine(), "config": vars(args),
-        "runs": {p: run(generate, p, args.requests) for p in args.parallel}
-    }, indent=2))
+    print(
+        json.dumps(
+            {
+                "backend": "chat-sse" if args.model else "character-bigram-demo",
+                "unit": "reported completion tokens" if args.model else "characters",
+                "python": platform.python_version(),
+                "system": platform.system(),
+                "machine": platform.machine(),
+                "config": vars(args),
+                "runs": {p: run(generate, p, args.requests) for p in args.parallel},
+            },
+            indent=2,
+        )
+    )

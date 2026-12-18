@@ -1,4 +1,39 @@
-# Inference bench | Streaming latency and throughput
+# Inference Bench
+
+Compare client-observed streaming latency and throughput at multiple concurrency levels. The React report explorer lets you inspect individual requests behind the percentiles. The FastAPI comparison endpoint recalculates metrics from raw samples and rejects inconsistent timing, mismatched workloads and mixed units.
+
+**Try it.** Select **4×**, switch to throughput, then use **Compare run** with `example.json`. The same file should show zero change. Modify the output limit in a copy and repeat. The comparison should be rejected.
+
+The bundled data uses a character predictor for testing the measurement pipeline. To evaluate a real endpoint, run the CLI below twice with matched prompts, request counts, concurrency levels and output limits. Redirect each JSON result to a separate UTF-8 file, then load them as baseline and candidate. Each upload must be under 1.8 MB, with both together under 2 MB. The web app analyzes reports in memory. It never starts model requests from uploaded input. Exported analysis is a derived summary with samples, not another CLI input.
+
+Review differences in hardware, caching and model configuration separately. The comparisons are descriptive. No statistical significance or performance advantage is assumed.
+
+![Desktop view using example data](preview.png)
+
+## Run locally
+
+Use Python 3.14 and Node 24. Run these commands from the repository root in an activated virtual environment.
+
+~~~sh
+python -m pip install -r requirements.txt
+npm ci
+npm run build
+python -m uvicorn server:app --host 127.0.0.1 --port 8000
+~~~
+
+Open [the workspace](http://127.0.0.1:8000). The web UI is for one trusted local operator. Keep it bound to loopback. There is no login or tenant isolation. Use synthetic or redacted inputs. Exports may contain everything you imported.
+
+## Verify
+
+~~~sh
+python -m unittest discover -v
+npx playwright install chromium
+npm test
+~~~
+
+CI builds the TypeScript client, runs API and domain tests and exercises the browser flow against a separate local server. The CLI below can also run with the Python standard library alone.
+
+## Under the hood
 
 Measure time to first visible content, full request latency and aggregate output rate at multiple client concurrency levels. Store each sample so percentile calculations are inspectable.
 
@@ -30,7 +65,3 @@ flowchart TD
 ## Designing a fair comparison
 
 Record model revision, quantization, hardware, server flags and cache policy alongside each JSON report. Use identical prompts and output caps. Repeat with reversed concurrency order. Repeated prompts may hit prefix caches. Client concurrency does not measure server batch size. No GPU memory sampling or model-quality comparison is included. The output includes the prompt, so use public inputs.
-
-## Verification
-
-Use Python 3.12–3.14 and the standard library. From the repository root run `python -m unittest discover -v`. The GitHub Actions workflow targets Python 3.12 and 3.14 on Ubuntu.
