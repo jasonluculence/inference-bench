@@ -6,9 +6,9 @@ module.exports = defineConfig({
     baseURL: "http://127.0.0.1:8755",
     launchOptions: process.env.LOCAL_CHROME ? { channel: "chrome" } : {},
   },
-  webServer: {
+  webServer: [{ command:"python stream_fixture.py", port:8963, host:"127.0.0.1" },{
     command: "python -m uvicorn server:app --port 8755",
     url: "http://127.0.0.1:8755/api/health",
-    env: { APP_DB: `local/browser-${process.pid}.db`, DATABASE_URL: "" },
-  },
+    env: { BENCH_PORT:"8963", APP_DB: `local/browser-${process.pid}-${Date.now()}.db`, DATABASE_URL: "" },
+  }],
 });

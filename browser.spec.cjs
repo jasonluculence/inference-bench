@@ -1,20 +1,27 @@
 const { test, expect } = require("@playwright/test");
-test("compare and reject changed workload", async ({ page }) => {
+test("measure, persist, compare and reject mismatched inputs",async({page})=>{
   await page.goto("/");
+  await expect(page.getByText("Measure streaming performance")).toBeVisible();
+  await page.getByText("Configure workload").click();
+  await page.getByLabel("Model ID").fill("protocol-test");
+  await page.getByLabel("Prompt",{exact:true}).fill("Test streaming protocol");
+  await page.getByLabel("Requests per level").fill("2");
+  await expect(page.getByText(/7 calls including warmups/)).toBeVisible();
+  await page.getByText("Run benchmark").click();
+  await expect(page.getByText("Concurrency sweep")).toBeVisible({timeout:15000});
+  await page.reload();
+  await page.getByText("Open run").click();
   await expect(page.getByText("Concurrency sweep")).toBeVisible();
-  await page.getByRole("button", { name: "4×" }).click();
-  await page.getByRole("button", { name: "Throughput" }).click();
-  if (process.env.CAPTURE)
-    await page.screenshot({ path: "preview.png", fullPage: true });
-  const upload = page.getByLabel("Candidate file");
-  await upload.setInputFiles("example.json");
+  await page.getByRole("button",{name:"2×"}).click();
+  await page.getByRole("button",{name:"Throughput"}).click();
+  if(process.env.CAPTURE)await page.screenshot({path:"preview.png",fullPage:true});
+  await page.getByText("Compare to baseline").click();
   await expect(page.getByText("Candidate total")).toBeVisible();
-  let b = require("./example.json");
-  b.config.limit += 1;
-  await upload.setInputFiles({
-    name: "wrong.json",
-    mimeType: "application/json",
-    buffer: Buffer.from(JSON.stringify(b)),
-  });
+  const baseline=page.getByLabel("Baseline file");
+  await baseline.setInputFiles("example.json");
+  await expect(page.getByText(/Harness demo only/)).toBeVisible();
+  const b=require("./example.json");
+  b.config.limit++;
+  await page.getByLabel("Candidate file").setInputFiles({name:"wrong.json",mimeType:"application/json",buffer:Buffer.from(JSON.stringify(b))});
   await expect(page.getByRole("alert")).toContainText("Different limit");
 });
