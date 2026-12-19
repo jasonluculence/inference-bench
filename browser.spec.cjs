@@ -14,7 +14,13 @@ test("measure, persist, compare and reject mismatched inputs",async({page})=>{
   await expect(page.getByText("Concurrency sweep")).toBeVisible();
   await page.getByRole("button",{name:"2×"}).click();
   await page.getByRole("button",{name:"Throughput"}).click();
-  if(process.env.CAPTURE)await page.screenshot({path:"preview.png",fullPage:true});
+  if (process.env.CAPTURE) {
+    await page.screenshot({path:"preview.png", fullPage:true});
+  }
+  await page.setViewportSize({width:390,height:844});
+  await expect(page.locator("h1")).toBeVisible();
+  expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(390);
+  await page.setViewportSize({width:1280,height:720});
   await page.getByText("Compare to baseline").click();
   await expect(page.getByText("Candidate total")).toBeVisible();
   const baseline=page.getByLabel("Baseline file");
