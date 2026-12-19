@@ -173,7 +173,7 @@ function App() {
         <select aria-label="Saved runs" value={selected} onChange={e=>pickRun(e.target.value)}>{history.items.map(item=><option key={item.id} value={item.id}>{item.model} · {new Date(item.created).toLocaleString()} · {item.id.slice(0,8)}</option>)}</select>
         <button disabled={busy} onClick={()=>restore(false)}>Open run</button>
         <button disabled={busy||!raw} onClick={()=>restore(true)}>Compare to baseline</button>
-        {raw!==undefined&&<Export data={raw} file="baseline.json"/>}
+        {raw!==undefined&&<Export label="Export baseline" data={raw} file="baseline.json"/>}
       </section>}
       {a && row && result ? (
         <>
@@ -200,7 +200,7 @@ function App() {
                   </option>
                 ))}
               </select>
-              <Export data={result} file="analysis.json" />
+              <Export label="Export analysis" data={result} file="analysis.json" />
             </div>
           </div>
           <div className="grid">

@@ -14,6 +14,15 @@ test("measure, persist, compare and reject mismatched inputs",async({page})=>{
   await expect(page.getByText("Concurrency sweep")).toBeVisible();
   await page.getByRole("button",{name:"2×"}).click();
   await page.getByRole("button",{name:"Throughput"}).click();
+  for (const kind of ["baseline","analysis"]) {
+    const download = page.waitForEvent("download");
+    await page.getByRole("button",{name:"Export "+kind}).click();
+    const file = await download;
+    expect(file.suggestedFilename()).toBe(kind+".json");
+    const payload = JSON.parse(await require("node:fs/promises").readFile(await file.path(),"utf8"));
+    expect(Object.keys(payload).length).toBeGreaterThan(0);
+    if(kind==="baseline") expect(payload.config).toBeDefined();
+  }
   if (process.env.CAPTURE) {
     await page.screenshot({path:"preview.png", fullPage:true});
   }

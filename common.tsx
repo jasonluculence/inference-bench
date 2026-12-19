@@ -96,10 +96,10 @@ export function Metric({
 export function start(App: React.ComponentType) {
   createRoot(document.getElementById("root")!).render(<App />);
 }
-export function Export({ file, data }: { file: string; data: unknown }) {
+export function Export({ file, data, label }: { label: string; file: string; data: unknown }) {
   return (
     <button onClick={() => save(file, JSON.stringify(data, null, 2))}>
-      <Download size={15} /> Export JSON
+      <Download size={15} /> {label}
     </button>
   );
 }
