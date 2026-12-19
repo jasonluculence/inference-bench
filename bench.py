@@ -112,7 +112,9 @@ def run(source, parallel, requests):
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--model", help="Local chat model ID. Omit for character demo.")
+    mode = parser.add_mutually_exclusive_group(required=True)
+    mode.add_argument("--model", help="Local chat model ID.")
+    mode.add_argument("--self-test", action="store_true", help="Explicit offline character test")
     parser.add_argument("--port", type=int, default=8080)
     parser.add_argument("--requests", type=int, default=30)
     parser.add_argument("--parallel", type=int, nargs="+", default=[1, 4])
@@ -121,6 +123,8 @@ if __name__ == "__main__":
     args = parser.parse_args()
     if min(args.requests, args.limit, *args.parallel) < 1 or not args.prompt:
         parser.error("Need positive counts and nonempty prompt")
+    if len(set(args.parallel)) != len(args.parallel) or max(args.parallel) > args.requests:
+        parser.error("Use distinct concurrency levels no higher than the request count")
     demo = Bigram("A river runs through the city. The rain falls on the water. ")
 
     def generate():

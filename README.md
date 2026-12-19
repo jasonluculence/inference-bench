@@ -2,13 +2,21 @@
 
 Compare client-observed streaming latency and throughput at multiple concurrency levels. The React report explorer lets you inspect individual requests behind the percentiles. The FastAPI comparison endpoint recalculates metrics from raw samples and rejects inconsistent timing, mismatched workloads and mixed units.
 
-**Try it.** Select **4×**, switch to throughput, then use **Compare run** with `example.json`. The same file should show zero change. Modify the output limit in a copy and repeat. The comparison should be rejected.
+The workspace opens with no data selected. Use **New benchmark** with a configured local endpoint, **Load baseline** with a CLI file or **Open run** for a stored capture. Choose a second run to compare matched workloads. Changing the model is allowed. Changing the prompt, concurrency levels, output limit or request count is rejected.
 
-The bundled data uses a character predictor for testing the measurement pipeline. To evaluate a real endpoint, run the CLI below twice with matched prompts, request counts, concurrency levels and output limits. Redirect each JSON result to a separate UTF-8 file, then load them as baseline and candidate. Each upload must be under 1.8 MB, with both together under 2 MB. The web app analyzes reports in memory. It never starts model requests from uploaded input. Exported analysis is a derived summary with samples, not another CLI input.
+## Live measurements
+
+Set `BENCH_PORT` on the FastAPI process to the port of an existing local streaming model server, for example `export BENCH_PORT=8080` or `$env:BENCH_PORT="8080"` in PowerShell. Start the workspace below. The browser cannot redirect the backend to arbitrary hosts. Each run sends the displayed number of requests to `http://127.0.0.1:<port>/v1/chat/completions`. Use a trusted local endpoint with final usage reporting. Your endpoint controls any onward requests or charges.
+
+The dashboard allows one sweep per API process, up to four distinct concurrency levels (1–8), 100 measured requests per level and 1,024 output tokens per request. Each request has a 60-second deadline. The complete sweep has three minutes. A failed or incomplete sweep saves no report. Previously completed requests cannot be undone.
+
+Successful live reports, including prompts and timings, are stored in `local/bench.db` (override with `APP_DB`). The picker shows the latest 100. Uploaded reports stay in browser memory and are sent to the API for validation without being persisted. Keep each upload under 1.8 MB and combined requests under 2 MB. Export the raw baseline to reimport it later. The analysis export contains derived metrics.
 
 Review differences in hardware, caching and model configuration separately. The comparisons are descriptive. No statistical significance or performance advantage is assumed.
 
-![Desktop view using example data](preview.png)
+The Actions browser check uses a test-only streaming HTTP fixture and includes a screenshot. Its timings do not measure a model.
+
+![Report from a streaming protocol test](preview.png)
 
 ## Run locally
 
@@ -38,7 +46,7 @@ CI builds the TypeScript client, runs API and domain tests and exercises the bro
 Measure time to first visible content, full request latency and aggregate output rate at multiple client concurrency levels. Store each sample so percentile calculations are inspectable.
 
 ~~~sh
-python bench.py --parallel 1 4 --requests 30
+python bench.py --self-test --parallel 1 4 --requests 30
 python bench.py --model local-model-id --port 8080 --parallel 1 4 --requests 100
 ~~~
 
