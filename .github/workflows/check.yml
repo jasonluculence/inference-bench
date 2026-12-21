@@ -1,5 +1,5 @@
 name: Checks
-on: [push, pull_request]
+on: [push, pull_request, workflow_dispatch]
 permissions:
   contents: read
 jobs:
@@ -30,3 +30,24 @@ jobs:
           path: preview.png
           if-no-files-found: error
           retention-days: 7
+  experiment:
+    if: github.event_name == 'workflow_dispatch' || github.ref == 'refs/heads/engineering-dec21'
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.11'
+      - run: pip install torch==2.8.0 --index-url https://download.pytorch.org/whl/cpu
+      - run: pip install transformers==4.56.2 requests==2.32.5
+      - run: python study.py
+        env:
+          OMP_NUM_THREADS: '1'
+          MKL_NUM_THREADS: '1'
+      - uses: actions/upload-artifact@v4
+        with:
+          name: measurements
+          path: measured*.json
