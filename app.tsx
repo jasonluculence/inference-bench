@@ -38,6 +38,7 @@ function App() {
   const [history,setHistory]=useState<History>({port:null,items:[]});
   const [selected,pickRun]=useState("");
   const [source,label]=useState("");
+  const [budget,setBudget]=useState("1500");
   const [requests,setRequests]=useState(5);
   const [levels,setLevels]=useState("1, 2");
 
@@ -99,6 +100,8 @@ function App() {
         ? "char/s"
         : "tok/s"
       : "ms";
+  const eligible=groups.filter(k=>(b||a)!.runs[k].p95_total_ms<=Number(budget))
+    .sort((x,y)=>(b||a)!.runs[y].tokens_per_second-(b||a)!.runs[x].tokens_per_second);
   const row = a?.runs[group],
     candidate = b?.runs[group];
   function delta(k: Key | "p50_first_ms") {
@@ -233,6 +236,15 @@ function App() {
               />
             ))}
           </div>
+          <article className="pad stack">
+            <div className="row">
+              <label>Completion budget (ms)<input type="number" min="1" value={budget} onChange={e=>setBudget(e.target.value)}/></label>
+              {Number(budget)<1?<span>Enter a positive budget.</span>:eligible.length?
+              <button onClick={()=>pick(eligible[0])}>Best throughput within budget · {eligible[0]}×</button>:
+              <span>No tested level meets this budget.</span>}
+            </div>
+            <p>Uses {b?"candidate":"baseline"} p95 completion time. {a.requests<20?"With fewer than 20 requests per level, p95 is the slowest request.":"Recheck the selected level on repeated runs."}</p>
+          </article>
           <article className="pad stack">
             <div className="row">
               <h2>Concurrency sweep</h2>

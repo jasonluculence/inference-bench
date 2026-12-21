@@ -4,6 +4,26 @@ Compare client-observed streaming latency and throughput at multiple concurrency
 
 The workspace opens with no data selected. Use **New benchmark** with a configured local endpoint, **Load baseline** with a CLI file or **Open run** for a stored capture. Choose a second run to compare matched workloads. Changing the model is allowed. Changing the prompt, concurrency levels, output limit or request count is rejected.
 
+## When more concurrency slowed the model down
+
+[Three CPU trials](https://github.com/jasonluculence/inference-bench/actions/runs/50867848089) measured SmolLM2-135M-Instruct on a four-vCPU Intel Xeon 6973P-C runner. Two concurrent requests delivered the highest throughput in every trial. Four increased completion latency and reduced throughput. The experiment cannot identify a hardware bottleneck on its own.
+
+| Concurrent requests | Median tokens/s across trials | Range | Worst trial p95 completion |
+|---|---:|---:|---:|
+| 1 | 18.53 | 18.41–18.76 | 888 ms |
+| 2 | 27.56 | 27.45–29.19 | 1,213 ms |
+| 4 | 25.23 | 24.80–25.98 | 2,638 ms |
+
+The [loopback server](study.py) uses greedy decoding, a 16-token cap, one fixed short prompt and one Torch thread per request. Each trial rotates level order and warms up with one request per slot before timing 12 requests at each level. There are 108 measured requests. Nearest-rank p95 equals the maximum at this sample size. Shared CPU scheduling, short generations and repeated text limit generalization. No GPU, production traffic or continuous batching was involved.
+
+Load [trial 1](results/trial-1.json), [trial 2](results/trial-2.json) or [trial 3](results/trial-3.json) in the dashboard. The budget control picks the highest measured throughput meeting the selected p95 threshold on the active report. To require every trial to meet it, install the app requirements and run the following.
+
+~~~sh
+python trials.py --budget 1500 results/trial-1.json results/trial-2.json results/trial-3.json
+~~~
+
+The choice changes from 2× to 1× at 950 ms. The script recomputes metrics from samples and rejects different workloads. Check hardware and environment metadata separately. Use the manual Checks workflow for a fresh CPU measurement with the pinned model commit. Normal pushes replay the saved measurements without fetching weights.
+
 ## Live measurements
 
 Set `BENCH_PORT` on the FastAPI process to the port of an existing local streaming model server, for example `export BENCH_PORT=8080` or `$env:BENCH_PORT="8080"` in PowerShell. Start the workspace below. The browser cannot redirect the backend to arbitrary hosts. Each run sends the displayed number of requests to `http://127.0.0.1:<port>/v1/chat/completions`. Use a trusted local endpoint with final usage reporting. Your endpoint controls any onward requests or charges.

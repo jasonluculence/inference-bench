@@ -40,3 +40,13 @@ test("measure, persist, compare and reject mismatched inputs",async({page})=>{
   await page.getByLabel("Candidate file").setInputFiles({name:"wrong.json",mimeType:"application/json",buffer:Buffer.from(JSON.stringify(b))});
   await expect(page.getByRole("alert")).toContainText("Different limit");
 });
+test("choose a measured level using a completion budget",async({page})=>{
+  await page.goto("/");
+  await page.getByLabel("Baseline file").setInputFiles("results/trial-1.json");
+  await page.getByRole("button",{name:/Best throughput within budget · 2×/}).click();
+  await expect(page.getByText("Request samples · 2×")).toBeVisible();
+  await page.getByLabel("Completion budget").fill("950");
+  await expect(page.getByText(/Best throughput within budget · 1×/)).toBeVisible();
+  await page.getByLabel("Completion budget").fill("500");
+  await expect(page.getByText(/No tested level/)).toBeVisible();
+});
