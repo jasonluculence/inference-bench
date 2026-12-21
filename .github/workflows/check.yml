@@ -1,10 +1,10 @@
 name: Checks
-on: [push, pull_request]
+on: [push, pull_request, workflow_dispatch]
 permissions:
   contents: read
 jobs:
   release:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     timeout-minutes: 12
     steps:
       - uses: actions/checkout@v6
@@ -20,7 +20,7 @@ jobs:
       - run: python -m unittest discover -v
       - run: npm ci
       - run: npm run build
-      - run: npx playwright install --with-deps chromium
+      - run: npx playwright install chromium
       - run: npm test
         env:
           CAPTURE: "1"
@@ -30,3 +30,25 @@ jobs:
           path: preview.png
           if-no-files-found: error
           retention-days: 7
+  experiment:
+    if: github.event_name == 'workflow_dispatch'
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.11'
+      - run: pip install torch==2.8.0 --index-url https://download.pytorch.org/whl/cpu
+      - run: pip install transformers==4.56.2 requests==2.32.5
+      - run: python study.py
+        env:
+          MODEL_REVISION: '12fd25f77366fa6b3b4b768ec3050bf629380bac'
+          OMP_NUM_THREADS: '1'
+          MKL_NUM_THREADS: '1'
+      - uses: actions/upload-artifact@v4
+        with:
+          name: measurements
+          path: measured*.json

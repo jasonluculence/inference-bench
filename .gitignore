@@ -12,3 +12,6 @@ test-results/
 playwright-report/
 .ruff_cache/
 *.db*
+
+.weights/
+measured*.json

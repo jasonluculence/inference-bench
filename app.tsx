@@ -15,7 +15,10 @@ type Report = {
   requests: number;
   runs: Record<string, Row>;
 };
-type History = {port:number|null, items:{id:string,created:string,model:string}[]};
+type History = {
+  port: number | null;
+  items: { id: string; created: string; model: string }[];
+};
 type Result = { baseline: Report; candidate?: Report };
 const metrics = {
   p95_first_ms: "P95 first content",
@@ -34,56 +37,92 @@ function App() {
     [busy, lock] = useState(true);
   const base = useRef<HTMLInputElement>(null),
     other = useRef<HTMLInputElement>(null);
-  const dialog=useRef<HTMLDialogElement>(null);
-  const [history,setHistory]=useState<History>({port:null,items:[]});
-  const [selected,pickRun]=useState("");
-  const [source,label]=useState("");
-  const [requests,setRequests]=useState(5);
-  const [levels,setLevels]=useState("1, 2");
+  const dialog = useRef<HTMLDialogElement>(null);
+  const [history, setHistory] = useState<History>({ port: null, items: [] });
+  const [selected, pickRun] = useState("");
+  const [source, label] = useState("");
+  const [budget, setBudget] = useState("1500");
+  const [requests, setRequests] = useState(5);
+  const [levels, setLevels] = useState("1, 2");
 
-  async function show(data:unknown, compare:boolean, name:string) {
-    if (!data || typeof data!=="object") throw Error("Select a benchmark report");
-    const next=await api<Result>("compare",compare?{baseline:raw,candidate:data}:{baseline:data});
+  async function show(data: unknown, compare: boolean, name: string) {
+    if (!data || typeof data !== "object")
+      throw Error("Select a benchmark report");
+    const next = await api<Result>(
+      "compare",
+      compare ? { baseline: raw, candidate: data } : { baseline: data },
+    );
     set(next);
-    if(!compare) store(data);
+    if (!compare) store(data);
     pick(Object.keys(next.baseline.runs)[0]);
-    label(compare ? name+" vs baseline" : name);
+    label(compare ? name + " vs baseline" : name);
   }
 
-  async function action(fn:()=>Promise<void>){
-    lock(true);fail("");
-    try {await fn()} catch(e){fail(String(e))} finally {lock(false)}
+  async function action(fn: () => Promise<void>) {
+    lock(true);
+    fail("");
+    try {
+      await fn();
+    } catch (e) {
+      fail(String(e));
+    } finally {
+      lock(false);
+    }
   }
 
-  async function load(file: File, compare=false) {
-    await action(async()=>show(JSON.parse(await read(file)),compare,"Imported "+file.name));
+  async function load(file: File, compare = false) {
+    await action(async () =>
+      show(JSON.parse(await read(file)), compare, "Imported " + file.name),
+    );
   }
 
-  async function updateHistory(){
-    const next=await api<History>("history");
+  async function updateHistory() {
+    const next = await api<History>("history");
     setHistory(next);
-    pickRun(next.items[0]?.id||"");
+    pickRun(next.items[0]?.id || "");
   }
 
-  useEffect(()=>{void action(updateHistory)},[]);
+  useEffect(() => {
+    void action(updateHistory);
+  }, []);
 
-  async function restore(compare:boolean){
-    await action(async()=>show(await api("history/"+selected),compare,"Stored run "+selected.slice(0,8)));
+  async function restore(compare: boolean) {
+    await action(async () =>
+      show(
+        await api("history/" + selected),
+        compare,
+        "Stored run " + selected.slice(0, 8),
+      ),
+    );
   }
 
-  const parallel=levels.trim().split(/[,\s]+/).map(Number);
-  const valid=Number.isInteger(requests)&&requests>=1&&requests<=100&&parallel.length<=4&&
-    new Set(parallel).size===parallel.length&&parallel.every(x=>Number.isInteger(x)&&x>=1&&x<=Math.min(8,requests));
+  const parallel = levels
+    .trim()
+    .split(/[,\s]+/)
+    .map(Number);
+  const valid =
+    Number.isInteger(requests) &&
+    requests >= 1 &&
+    requests <= 100 &&
+    parallel.length <= 4 &&
+    new Set(parallel).size === parallel.length &&
+    parallel.every(
+      (x) => Number.isInteger(x) && x >= 1 && x <= Math.min(8, requests),
+    );
 
-  async function run(form:HTMLFormElement){
-    const fields=new FormData(form);
-    await action(async()=>{
-      const report=await api<{id:string}>("measure",{
-        prompt:fields.get("prompt"),model:fields.get("model"),limit:Number(fields.get("limit")),parallel,requests
+  async function run(form: HTMLFormElement) {
+    const fields = new FormData(form);
+    await action(async () => {
+      const report = await api<{ id: string }>("measure", {
+        prompt: fields.get("prompt"),
+        model: fields.get("model"),
+        limit: Number(fields.get("limit")),
+        parallel,
+        requests,
       });
       await updateHistory();
       dialog.current?.close();
-      await show(report,false,"Live capture "+report.id.slice(0,8));
+      await show(report, false, "Live capture " + report.id.slice(0, 8));
     });
   }
   const a = result?.baseline,
@@ -99,6 +138,13 @@ function App() {
         ? "char/s"
         : "tok/s"
       : "ms";
+  const eligible = groups
+    .filter((k) => (b || a)!.runs[k].p95_total_ms <= Number(budget))
+    .sort(
+      (x, y) =>
+        (b || a)!.runs[y].tokens_per_second -
+        (b || a)!.runs[x].tokens_per_second,
+    );
   const row = a?.runs[group],
     candidate = b?.runs[group];
   function delta(k: Key | "p50_first_ms") {
@@ -121,7 +167,16 @@ function App() {
       error={error}
       actions={
         <>
-          <button className="primary" disabled={busy} onClick={()=>{fail("");dialog.current?.showModal()}}>New benchmark</button>
+          <button
+            className="primary"
+            disabled={busy}
+            onClick={() => {
+              fail("");
+              dialog.current?.showModal();
+            }}
+          >
+            New benchmark
+          </button>
           {[base, other].map((ref, i) => (
             <React.Fragment key={i}>
               <input
@@ -148,38 +203,127 @@ function App() {
         </>
       }
     >
-      <dialog ref={dialog} onCancel={e=>{if(busy)e.preventDefault()}}>
-        <form className="stack" onSubmit={e=>{e.preventDefault();void run(e.currentTarget)}}>
+      <dialog
+        ref={dialog}
+        onCancel={(e) => {
+          if (busy) e.preventDefault();
+        }}
+      >
+        <form
+          className="stack"
+          onSubmit={(e) => {
+            e.preventDefault();
+            void run(e.currentTarget);
+          }}
+        >
           <h2>Measure a local model</h2>
-          {!history.port?<p>Set BENCH_PORT to the port of your local streaming server and restart the API. Imports work without a server.</p>:<>
-            <p>Endpoint · 127.0.0.1:{history.port} /v1/chat/completions</p>
-            <label>Model ID<input name="model" maxLength={160} required/></label>
-            <label>Prompt<textarea name="prompt" maxLength={8000} required/></label>
-            <div className="pair">
-              <label>Requests per level<input value={requests} onChange={e=>setRequests(Number(e.target.value))} type="number" min="1" max="100" required/></label>
-              <label>Token limit<input name="limit" type="number" min="1" max="1024" defaultValue="128" required/></label>
-            </div>
-            <label>Concurrency levels<input value={levels} onChange={e=>setLevels(e.target.value)} required/></label>
-            <p className="box">{valid?(requests*parallel.length+parallel.reduce((a,b)=>a+b,0))+" calls including warmups. The prompt and metrics will be saved locally.":"Choose up to four distinct levels from 1 to 8, each within the request count."}</p>
-          </>}
-          {error&&<p role="alert">{error}</p>}
-          <div className="row"><button type="button" disabled={busy} onClick={()=>dialog.current?.close()}>Close</button>
-            {history.port&&<button className="primary" disabled={busy||!valid}>{busy?"Measuring…":"Run benchmark"}</button>}
+          {!history.port ? (
+            <p>
+              Set BENCH_PORT to the port of your local streaming server and
+              restart the API. Imports work without a server.
+            </p>
+          ) : (
+            <>
+              <p>Endpoint · 127.0.0.1:{history.port} /v1/chat/completions</p>
+              <label>
+                Model ID
+                <input name="model" maxLength={160} required />
+              </label>
+              <label>
+                Prompt
+                <textarea name="prompt" maxLength={8000} required />
+              </label>
+              <div className="pair">
+                <label>
+                  Requests per level
+                  <input
+                    value={requests}
+                    onChange={(e) => setRequests(Number(e.target.value))}
+                    type="number"
+                    min="1"
+                    max="100"
+                    required
+                  />
+                </label>
+                <label>
+                  Token limit
+                  <input
+                    name="limit"
+                    type="number"
+                    min="1"
+                    max="1024"
+                    defaultValue="128"
+                    required
+                  />
+                </label>
+              </div>
+              <label>
+                Concurrency levels
+                <input
+                  value={levels}
+                  onChange={(e) => setLevels(e.target.value)}
+                  required
+                />
+              </label>
+              <p className="box">
+                {valid
+                  ? requests * parallel.length +
+                    parallel.reduce((a, b) => a + b, 0) +
+                    " calls including warmups. The prompt and metrics will be saved locally."
+                  : "Choose up to four distinct levels from 1 to 8, each within the request count."}
+              </p>
+            </>
+          )}
+          {error && <p role="alert">{error}</p>}
+          <div className="row">
+            <button
+              type="button"
+              disabled={busy}
+              onClick={() => dialog.current?.close()}
+            >
+              Close
+            </button>
+            {history.port && (
+              <button className="primary" disabled={busy || !valid}>
+                {busy ? "Measuring…" : "Run benchmark"}
+              </button>
+            )}
           </div>
         </form>
       </dialog>
-      {history.items.length>0&&<section className="row" style={{marginBottom:20}}>
-        <small>Saved runs</small>
-        <select aria-label="Saved runs" value={selected} onChange={e=>pickRun(e.target.value)}>{history.items.map(item=><option key={item.id} value={item.id}>{item.model} · {new Date(item.created).toLocaleString()} · {item.id.slice(0,8)}</option>)}</select>
-        <button disabled={busy} onClick={()=>restore(false)}>Open run</button>
-        <button disabled={busy||!raw} onClick={()=>restore(true)}>Compare to baseline</button>
-        {raw!==undefined&&<Export label="Export baseline" data={raw} file="baseline.json"/>}
-      </section>}
+      {history.items.length > 0 && (
+        <section className="row" style={{ marginBottom: 20 }}>
+          <small>Saved runs</small>
+          <select
+            aria-label="Saved runs"
+            value={selected}
+            onChange={(e) => pickRun(e.target.value)}
+          >
+            {history.items.map((item) => (
+              <option key={item.id} value={item.id}>
+                {item.model} · {new Date(item.created).toLocaleString()} ·{" "}
+                {item.id.slice(0, 8)}
+              </option>
+            ))}
+          </select>
+          <button disabled={busy} onClick={() => restore(false)}>
+            Open run
+          </button>
+          <button disabled={busy || !raw} onClick={() => restore(true)}>
+            Compare to baseline
+          </button>
+          {raw !== undefined && (
+            <Export label="Export baseline" data={raw} file="baseline.json" />
+          )}
+        </section>
+      )}
       {a && row && result ? (
         <>
           <div className="row">
             <div>
-              <small>{source} / {a.model || "Character demo"}</small>
+              <small>
+                {source} / {a.model || "Character demo"}
+              </small>
               <h1>Streaming performance</h1>
               <p>
                 {a.requests} requests per level · {a.unit} ·{" "}
@@ -200,7 +344,11 @@ function App() {
                   </option>
                 ))}
               </select>
-              <Export label="Export analysis" data={result} file="analysis.json" />
+              <Export
+                label="Export analysis"
+                data={result}
+                file="analysis.json"
+              />
             </div>
           </div>
           <div className="grid">
@@ -233,6 +381,34 @@ function App() {
               />
             ))}
           </div>
+          <article className="pad stack">
+            <div className="row">
+              <label>
+                Completion budget (ms)
+                <input
+                  type="number"
+                  min="1"
+                  value={budget}
+                  onChange={(e) => setBudget(e.target.value)}
+                />
+              </label>
+              {Number(budget) < 1 ? (
+                <span>Enter a positive budget.</span>
+              ) : eligible.length ? (
+                <button onClick={() => pick(eligible[0])}>
+                  Best throughput within budget · {eligible[0]}×
+                </button>
+              ) : (
+                <span>No tested level meets this budget.</span>
+              )}
+            </div>
+            <p>
+              Uses {b ? "candidate" : "baseline"} p95 completion time.{" "}
+              {a.requests < 20
+                ? "With fewer than 20 requests per level, p95 is the slowest request."
+                : "Recheck the selected level on repeated runs."}
+            </p>
+          </article>
           <article className="pad stack">
             <div className="row">
               <h2>Concurrency sweep</h2>
@@ -342,16 +518,40 @@ function App() {
           </p>
         </>
       ) : (
-        <div className="stack"><small>Performance workspace</small>
+        <div className="stack">
+          <small>Performance workspace</small>
           <h1>Measure streaming performance</h1>
-          <p>Inspect latency and output rate at different levels of concurrency.</p>
+          <p>
+            Inspect latency and output rate at different levels of concurrency.
+          </p>
           <div className="pair">
-            <section className="stack"><h2>Run locally</h2>
-              <p>{history.port?"Configured endpoint · 127.0.0.1:"+history.port:"Set BENCH_PORT on the API server to enable live measurements."}</p>
-              <button className="primary" disabled={busy} onClick={()=>{fail("");dialog.current?.showModal()}}>{history.port?"Configure workload":"View setup"}</button>
+            <section className="stack">
+              <h2>Run locally</h2>
+              <p>
+                {history.port
+                  ? "Configured endpoint · 127.0.0.1:" + history.port
+                  : "Set BENCH_PORT on the API server to enable live measurements."}
+              </p>
+              <button
+                className="primary"
+                disabled={busy}
+                onClick={() => {
+                  fail("");
+                  dialog.current?.showModal();
+                }}
+              >
+                {history.port ? "Configure workload" : "View setup"}
+              </button>
             </section>
-            <section className="stack"><h2>Analyze a report</h2><p>Choose a CLI report to inspect individual requests and compare a second run.</p>
-              <button disabled={busy} onClick={()=>base.current?.click()}>Choose JSON file</button>
+            <section className="stack">
+              <h2>Analyze a report</h2>
+              <p>
+                Choose a CLI report to inspect individual requests and compare a
+                second run.
+              </p>
+              <button disabled={busy} onClick={() => base.current?.click()}>
+                Choose JSON file
+              </button>
             </section>
           </div>
         </div>
