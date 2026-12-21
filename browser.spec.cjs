@@ -13,7 +13,7 @@ test("measure, persist, compare and reject mismatched inputs",async({page})=>{
   await page.getByText("Open run").click();
   await expect(page.getByText("Concurrency sweep")).toBeVisible();
   await page.getByRole("button",{name:"2×",exact:true}).click();
-  await page.getByRole("button",{name:"Throughput"}).click();
+  await page.getByRole("button",{name:"Throughput",exact:true}).click();
   for (const kind of ["baseline","analysis"]) {
     const download = page.waitForEvent("download");
     await page.getByRole("button",{name:"Export "+kind}).click();
