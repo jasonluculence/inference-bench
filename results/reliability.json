@@ -1,0 +1,1458 @@
+[
+  {
+    "backend": "chat-sse",
+    "unit": "reported completion tokens",
+    "environment": {
+      "model": "HuggingFaceTB/SmolLM2-135M-Instruct",
+      "revision": "12fd25f77366fa6b3b4b768ec3050bf629380bac",
+      "threads_per_request": 1,
+      "platform": "Linux-7.0.0-1020-azure-x86_64-with-glibc2.39",
+      "python": "3.11.18",
+      "torch": "2.8.0+cpu",
+      "transformers": "4.56.2",
+      "logical_cpus": 4,
+      "cpu": "AMD EPYC 9V45 96-Core Processor"
+    },
+    "trial": 1,
+    "config": {
+      "model": "HuggingFaceTB/SmolLM2-135M-Instruct",
+      "prompt": "Write a short paragraph about a rainy day at the library.",
+      "limit": 16,
+      "requests": 24,
+      "parallel": [
+        4
+      ],
+      "max_in_flight": null
+    },
+    "runs": {
+      "4": {
+        "tokens_per_second": 35.55953152274844,
+        "wall_seconds": 10.798792435000003,
+        "samples": [
+          {
+            "first_ms": 325.4195580000072,
+            "total_ms": 2038.2556470000068,
+            "tokens": 16,
+            "wait_ms": 0.18018300000477439
+          },
+          {
+            "first_ms": 325.41638299999676,
+            "total_ms": 2036.8531370000014,
+            "tokens": 16,
+            "wait_ms": 0.25588300000123354
+          },
+          {
+            "first_ms": 324.0221320000032,
+            "total_ms": 2038.4586999999997,
+            "tokens": 16,
+            "wait_ms": 0.03893099999885408
+          },
+          {
+            "first_ms": 323.45016599999354,
+            "total_ms": 2036.3996540000003,
+            "tokens": 16,
+            "wait_ms": 0.21152699999760216
+          },
+          {
+            "first_ms": 309.1481250000001,
+            "total_ms": 1954.2235259999998,
+            "tokens": 16,
+            "wait_ms": 0.12281000000058384
+          },
+          {
+            "first_ms": 308.9807359999952,
+            "total_ms": 1953.745247999997,
+            "tokens": 16,
+            "wait_ms": 0.08395100000058164
+          },
+          {
+            "first_ms": 307.75809200000026,
+            "total_ms": 1954.3163829999983,
+            "tokens": 16,
+            "wait_ms": 0.4815090000036548
+          },
+          {
+            "first_ms": 306.5502139999978,
+            "total_ms": 1956.951980999996,
+            "tokens": 16,
+            "wait_ms": 0.01722199999676377
+          },
+          {
+            "first_ms": 294.52756099999533,
+            "total_ms": 1723.678256999996,
+            "tokens": 16,
+            "wait_ms": 0.1332059999938906
+          },
+          {
+            "first_ms": 307.70324899999935,
+            "total_ms": 1670.683271999998,
+            "tokens": 16,
+            "wait_ms": 0.35644499999420987
+          },
+          {
+            "first_ms": 336.62523299999947,
+            "total_ms": 1695.1704900000022,
+            "tokens": 16,
+            "wait_ms": 0.5059260000024324
+          },
+          {
+            "first_ms": 298.206368999999,
+            "total_ms": 1709.8671239999987,
+            "tokens": 16,
+            "wait_ms": 0.02890900000096508
+          },
+          {
+            "first_ms": 291.62791399998866,
+            "total_ms": 1584.3750369999939,
+            "tokens": 16,
+            "wait_ms": 0.2113559999941117
+          },
+          {
+            "first_ms": 307.870721999997,
+            "total_ms": 1623.4327379999982,
+            "tokens": 16,
+            "wait_ms": 0.061567999999567746
+          },
+          {
+            "first_ms": 274.8195199999941,
+            "total_ms": 1603.8701019999949,
+            "tokens": 16,
+            "wait_ms": 0.04779199999660477
+          },
+          {
+            "first_ms": 278.7568190000016,
+            "total_ms": 1596.030595000002,
+            "tokens": 16,
+            "wait_ms": 0.0645579999982715
+          },
+          {
+            "first_ms": 295.1346899999976,
+            "total_ms": 1729.0926209999996,
+            "tokens": 16,
+            "wait_ms": 0.1448149999987436
+          },
+          {
+            "first_ms": 278.7972940000003,
+            "total_ms": 1666.017649000004,
+            "tokens": 16,
+            "wait_ms": 0.09785800000372546
+          },
+          {
+            "first_ms": 306.34156400000023,
+            "total_ms": 1735.2895289999992,
+            "tokens": 16,
+            "wait_ms": 0.02114299999789182
+          },
+          {
+            "first_ms": 289.9641409999987,
+            "total_ms": 1704.7949880000033,
+            "tokens": 16,
+            "wait_ms": 0.02996999999993477
+          },
+          {
+            "first_ms": 292.03961600000383,
+            "total_ms": 1821.0347820000052,
+            "tokens": 16,
+            "wait_ms": 0.16412900000517539
+          },
+          {
+            "first_ms": 293.6814130000016,
+            "total_ms": 1819.9296830000053,
+            "tokens": 16,
+            "wait_ms": 0.0863469999998756
+          },
+          {
+            "first_ms": 280.2535269999993,
+            "total_ms": 1780.6416410000027,
+            "tokens": 16,
+            "wait_ms": 0.14723299999985784
+          },
+          {
+            "first_ms": 275.4149449999943,
+            "total_ms": 1750.3184879999976,
+            "tokens": 16,
+            "wait_ms": 0.09545399999666415
+          }
+        ],
+        "p50_first_ms": 298.206368999999,
+        "p95_first_ms": 325.4195580000072,
+        "p50_total_ms": 1735.2895289999992,
+        "p95_total_ms": 2038.2556470000068
+      }
+    }
+  },
+  {
+    "backend": "chat-sse",
+    "unit": "reported completion tokens",
+    "environment": {
+      "model": "HuggingFaceTB/SmolLM2-135M-Instruct",
+      "revision": "12fd25f77366fa6b3b4b768ec3050bf629380bac",
+      "threads_per_request": 1,
+      "platform": "Linux-7.0.0-1020-azure-x86_64-with-glibc2.39",
+      "python": "3.11.18",
+      "torch": "2.8.0+cpu",
+      "transformers": "4.56.2",
+      "logical_cpus": 4,
+      "cpu": "AMD EPYC 9V45 96-Core Processor"
+    },
+    "trial": 1,
+    "config": {
+      "model": "HuggingFaceTB/SmolLM2-135M-Instruct",
+      "prompt": "Write a short paragraph about a rainy day at the library.",
+      "limit": 16,
+      "requests": 24,
+      "parallel": [
+        4
+      ],
+      "max_in_flight": 2
+    },
+    "runs": {
+      "4": {
+        "tokens_per_second": 36.11585470499257,
+        "wall_seconds": 10.632449463999997,
+        "samples": [
+          {
+            "first_ms": 186.10440399999106,
+            "total_ms": 918.2638879999913,
+            "tokens": 16,
+            "wait_ms": 0.023520999995696457
+          },
+          {
+            "first_ms": 184.20003900001092,
+            "total_ms": 917.6301430000108,
+            "tokens": 16,
+            "wait_ms": 0.035403000005374
+          },
+          {
+            "first_ms": 1102.407366999998,
+            "total_ms": 1828.2583339999974,
+            "tokens": 16,
+            "wait_ms": 917.5377179999984
+          },
+          {
+            "first_ms": 1102.5406940000053,
+            "total_ms": 1828.5295060000096,
+            "tokens": 16,
+            "wait_ms": 917.8315480000024
+          },
+          {
+            "first_ms": 1097.4877420000125,
+            "total_ms": 1805.0691400000005,
+            "tokens": 16,
+            "wait_ms": 910.1977790000007
+          },
+          {
+            "first_ms": 1097.105802999998,
+            "total_ms": 1804.4986509999958,
+            "tokens": 16,
+            "wait_ms": 910.2394870000055
+          },
+          {
+            "first_ms": 1083.7862870000095,
+            "total_ms": 1773.9752890000063,
+            "tokens": 16,
+            "wait_ms": 894.0665430000081
+          },
+          {
+            "first_ms": 1086.8130830000098,
+            "total_ms": 1771.217729000014,
+            "tokens": 16,
+            "wait_ms": 891.9577400000094
+          },
+          {
+            "first_ms": 1055.3604760000042,
+            "total_ms": 1753.0719340000046,
+            "tokens": 16,
+            "wait_ms": 878.9642020000059
+          },
+          {
+            "first_ms": 1055.2444660000049,
+            "total_ms": 1753.4568009999987,
+            "tokens": 16,
+            "wait_ms": 879.3033000000037
+          },
+          {
+            "first_ms": 1054.4052409999977,
+            "total_ms": 1759.804975999998,
+            "tokens": 16,
+            "wait_ms": 873.9028419999926
+          },
+          {
+            "first_ms": 1054.0303590000094,
+            "total_ms": 1759.8553270000111,
+            "tokens": 16,
+            "wait_ms": 873.8750250000038
+          },
+          {
+            "first_ms": 1065.838886999998,
+            "total_ms": 1766.2391350000064,
+            "tokens": 16,
+            "wait_ms": 885.6076929999972
+          },
+          {
+            "first_ms": 1065.5641459999997,
+            "total_ms": 1766.145397999992,
+            "tokens": 16,
+            "wait_ms": 885.7304040000002
+          },
+          {
+            "first_ms": 1065.3172280000122,
+            "total_ms": 1778.3676290000158,
+            "tokens": 16,
+            "wait_ms": 880.2982580000105
+          },
+          {
+            "first_ms": 1064.7577210000065,
+            "total_ms": 1777.5359139999978,
+            "tokens": 16,
+            "wait_ms": 880.0630060000003
+          },
+          {
+            "first_ms": 1082.4491080000057,
+            "total_ms": 1790.567282000012,
+            "tokens": 16,
+            "wait_ms": 897.3783590000011
+          },
+          {
+            "first_ms": 1082.1715369999936,
+            "total_ms": 1791.959844999994,
+            "tokens": 16,
+            "wait_ms": 897.5745510000053
+          },
+          {
+            "first_ms": 1068.3689720000161,
+            "total_ms": 1757.7660600000086,
+            "tokens": 16,
+            "wait_ms": 892.6843300000087
+          },
+          {
+            "first_ms": 1067.817562000016,
+            "total_ms": 1757.9014750000113,
+            "tokens": 16,
+            "wait_ms": 893.7152560000072
+          },
+          {
+            "first_ms": 1041.684550999989,
+            "total_ms": 1731.304571999985,
+            "tokens": 16,
+            "wait_ms": 864.8060969999989
+          },
+          {
+            "first_ms": 1040.2843480000001,
+            "total_ms": 1730.335021000002,
+            "tokens": 16,
+            "wait_ms": 863.9583850000037
+          },
+          {
+            "first_ms": 1040.1374949999963,
+            "total_ms": 1732.0946029999932,
+            "tokens": 16,
+            "wait_ms": 866.2616259999965
+          },
+          {
+            "first_ms": 1037.7602509999947,
+            "total_ms": 1729.7298589999882,
+            "tokens": 16,
+            "wait_ms": 864.4969949999961
+          }
+        ],
+        "p50_first_ms": 1065.3172280000122,
+        "p95_first_ms": 1102.407366999998,
+        "p50_total_ms": 1759.8553270000111,
+        "p95_total_ms": 1828.2583339999974
+      }
+    }
+  },
+  {
+    "backend": "chat-sse",
+    "unit": "reported completion tokens",
+    "environment": {
+      "model": "HuggingFaceTB/SmolLM2-135M-Instruct",
+      "revision": "12fd25f77366fa6b3b4b768ec3050bf629380bac",
+      "threads_per_request": 1,
+      "platform": "Linux-7.0.0-1020-azure-x86_64-with-glibc2.39",
+      "python": "3.11.18",
+      "torch": "2.8.0+cpu",
+      "transformers": "4.56.2",
+      "logical_cpus": 4,
+      "cpu": "AMD EPYC 9V45 96-Core Processor"
+    },
+    "trial": 2,
+    "config": {
+      "model": "HuggingFaceTB/SmolLM2-135M-Instruct",
+      "prompt": "Write a short paragraph about a rainy day at the library.",
+      "limit": 16,
+      "requests": 24,
+      "parallel": [
+        4
+      ],
+      "max_in_flight": 2
+    },
+    "runs": {
+      "4": {
+        "tokens_per_second": 36.247543996329426,
+        "wall_seconds": 10.593821199000004,
+        "samples": [
+          {
+            "first_ms": 180.98677199999713,
+            "total_ms": 877.3904170000009,
+            "tokens": 16,
+            "wait_ms": 0.019903999998405197
+          },
+          {
+            "first_ms": 180.6929690000061,
+            "total_ms": 877.410544,
+            "tokens": 16,
+            "wait_ms": 0.08711700000674227
+          },
+          {
+            "first_ms": 1055.0114830000011,
+            "total_ms": 1768.7177050000003,
+            "tokens": 16,
+            "wait_ms": 877.0026370000039
+          },
+          {
+            "first_ms": 1054.9944060000057,
+            "total_ms": 1768.8218780000113,
+            "tokens": 16,
+            "wait_ms": 877.1067440000024
+          },
+          {
+            "first_ms": 1084.0144960000089,
+            "total_ms": 1780.053854000002,
+            "tokens": 16,
+            "wait_ms": 891.3708660000026
+          },
+          {
+            "first_ms": 1083.8961959999979,
+            "total_ms": 1780.439739000002,
+            "tokens": 16,
+            "wait_ms": 891.5343940000042
+          },
+          {
+            "first_ms": 1062.722950999998,
+            "total_ms": 1767.7300090000044,
+            "tokens": 16,
+            "wait_ms": 888.3049359999973
+          },
+          {
+            "first_ms": 1062.4735720000017,
+            "total_ms": 1767.2685249999915,
+            "tokens": 16,
+            "wait_ms": 888.6729930000001
+          },
+          {
+            "first_ms": 1053.0169529999966,
+            "total_ms": 1760.3910600000036,
+            "tokens": 16,
+            "wait_ms": 878.7897220000076
+          },
+          {
+            "first_ms": 1052.4392490000025,
+            "total_ms": 1759.6214349999996,
+            "tokens": 16,
+            "wait_ms": 878.6527550000045
+          },
+          {
+            "first_ms": 1058.9543349999958,
+            "total_ms": 1768.7803089999932,
+            "tokens": 16,
+            "wait_ms": 881.1032379999943
+          },
+          {
+            "first_ms": 1058.7173269999967,
+            "total_ms": 1768.154346000003,
+            "tokens": 16,
+            "wait_ms": 881.0243639999982
+          },
+          {
+            "first_ms": 1065.3371440000114,
+            "total_ms": 1786.560030000004,
+            "tokens": 16,
+            "wait_ms": 887.0419699999985
+          },
+          {
+            "first_ms": 1065.2063750000025,
+            "total_ms": 1785.7520800000088,
+            "tokens": 16,
+            "wait_ms": 887.2799439999994
+          },
+          {
+            "first_ms": 1072.9138420000054,
+            "total_ms": 1770.4139190000064,
+            "tokens": 16,
+            "wait_ms": 898.5657639999971
+          },
+          {
+            "first_ms": 1072.6566329999941,
+            "total_ms": 1770.8704859999925,
+            "tokens": 16,
+            "wait_ms": 899.1003130000053
+          },
+          {
+            "first_ms": 1055.9466609999931,
+            "total_ms": 1751.4565449999964,
+            "tokens": 16,
+            "wait_ms": 871.604431999998
+          },
+          {
+            "first_ms": 1054.981600000005,
+            "total_ms": 1750.197459000006,
+            "tokens": 16,
+            "wait_ms": 871.4874449999996
+          },
+          {
+            "first_ms": 1061.1607490000097,
+            "total_ms": 1753.1486090000071,
+            "tokens": 16,
+            "wait_ms": 879.1376369999995
+          },
+          {
+            "first_ms": 1059.8475160000048,
+            "total_ms": 1752.0876530000037,
+            "tokens": 16,
+            "wait_ms": 879.0695790000029
+          },
+          {
+            "first_ms": 1052.1330509999984,
+            "total_ms": 1776.7622949999975,
+            "tokens": 16,
+            "wait_ms": 873.2705860000038
+          },
+          {
+            "first_ms": 1051.7350829999968,
+            "total_ms": 1775.7273280000022,
+            "tokens": 16,
+            "wait_ms": 873.2933000000003
+          },
+          {
+            "first_ms": 1078.0157290000006,
+            "total_ms": 1763.8567460000017,
+            "tokens": 16,
+            "wait_ms": 902.6531939999956
+          },
+          {
+            "first_ms": 1077.5444009999974,
+            "total_ms": 1763.053475999996,
+            "tokens": 16,
+            "wait_ms": 902.6603650000027
+          }
+        ],
+        "p50_first_ms": 1058.9543349999958,
+        "p95_first_ms": 1083.8961959999979,
+        "p50_total_ms": 1767.7300090000044,
+        "p95_total_ms": 1785.7520800000088
+      }
+    }
+  },
+  {
+    "backend": "chat-sse",
+    "unit": "reported completion tokens",
+    "environment": {
+      "model": "HuggingFaceTB/SmolLM2-135M-Instruct",
+      "revision": "12fd25f77366fa6b3b4b768ec3050bf629380bac",
+      "threads_per_request": 1,
+      "platform": "Linux-7.0.0-1020-azure-x86_64-with-glibc2.39",
+      "python": "3.11.18",
+      "torch": "2.8.0+cpu",
+      "transformers": "4.56.2",
+      "logical_cpus": 4,
+      "cpu": "AMD EPYC 9V45 96-Core Processor"
+    },
+    "trial": 2,
+    "config": {
+      "model": "HuggingFaceTB/SmolLM2-135M-Instruct",
+      "prompt": "Write a short paragraph about a rainy day at the library.",
+      "limit": 16,
+      "requests": 24,
+      "parallel": [
+        4
+      ],
+      "max_in_flight": null
+    },
+    "runs": {
+      "4": {
+        "tokens_per_second": 36.2023038442673,
+        "wall_seconds": 10.607059750999994,
+        "samples": [
+          {
+            "first_ms": 302.8307880000085,
+            "total_ms": 1992.0105470000067,
+            "tokens": 16,
+            "wait_ms": 0.07712200000753455
+          },
+          {
+            "first_ms": 302.656553999995,
+            "total_ms": 1993.4902819999963,
+            "tokens": 16,
+            "wait_ms": 0.08324600000264581
+          },
+          {
+            "first_ms": 302.25286300000676,
+            "total_ms": 1991.2798960000086,
+            "tokens": 16,
+            "wait_ms": 0.018738000008511335
+          },
+          {
+            "first_ms": 302.02737599999807,
+            "total_ms": 1991.1375149999913,
+            "tokens": 16,
+            "wait_ms": 0.08984000000111791
+          },
+          {
+            "first_ms": 298.8264570000041,
+            "total_ms": 1920.3317790000085,
+            "tokens": 16,
+            "wait_ms": 0.3056019999974069
+          },
+          {
+            "first_ms": 302.3647400000016,
+            "total_ms": 1919.3770250000027,
+            "tokens": 16,
+            "wait_ms": 0.4106570000033116
+          },
+          {
+            "first_ms": 297.5706609999804,
+            "total_ms": 1919.9202869999822,
+            "tokens": 16,
+            "wait_ms": 0.16827899999327656
+          },
+          {
+            "first_ms": 296.27822099999435,
+            "total_ms": 1917.9467089999919,
+            "tokens": 16,
+            "wait_ms": 0.016133999992007375
+          },
+          {
+            "first_ms": 285.26218899997957,
+            "total_ms": 1637.4510079999852,
+            "tokens": 16,
+            "wait_ms": 0.24260699998990276
+          },
+          {
+            "first_ms": 293.1706189999943,
+            "total_ms": 1599.8137819999981,
+            "tokens": 16,
+            "wait_ms": 0.10008099999936348
+          },
+          {
+            "first_ms": 277.59433299999614,
+            "total_ms": 1635.2124449999935,
+            "tokens": 16,
+            "wait_ms": 0.08864899999139197
+          },
+          {
+            "first_ms": 283.2686020000068,
+            "total_ms": 1634.928309000017,
+            "tokens": 16,
+            "wait_ms": 0.5879260000085651
+          },
+          {
+            "first_ms": 299.8678379999973,
+            "total_ms": 1596.5908799999938,
+            "tokens": 16,
+            "wait_ms": 0.12991699999531647
+          },
+          {
+            "first_ms": 299.53581000000895,
+            "total_ms": 1625.3193700000138,
+            "tokens": 16,
+            "wait_ms": 0.10286600000597446
+          },
+          {
+            "first_ms": 294.17527000001087,
+            "total_ms": 1603.7376420000128,
+            "tokens": 16,
+            "wait_ms": 0.28565200000230107
+          },
+          {
+            "first_ms": 297.7513430000016,
+            "total_ms": 1622.881223999997,
+            "tokens": 16,
+            "wait_ms": 0.10246899999799552
+          },
+          {
+            "first_ms": 276.91049100000953,
+            "total_ms": 1547.2372540000097,
+            "tokens": 16,
+            "wait_ms": 0.22194500000694006
+          },
+          {
+            "first_ms": 280.5917390000019,
+            "total_ms": 1616.8059780000021,
+            "tokens": 16,
+            "wait_ms": 0.1264410000061389
+          },
+          {
+            "first_ms": 262.5288089999884,
+            "total_ms": 1617.1956379999983,
+            "tokens": 16,
+            "wait_ms": 0.027762000001985143
+          },
+          {
+            "first_ms": 260.6675669999987,
+            "total_ms": 1543.4673989999937,
+            "tokens": 16,
+            "wait_ms": 0.3210419999959413
+          },
+          {
+            "first_ms": 297.7174849999926,
+            "total_ms": 1836.0279660000033,
+            "tokens": 16,
+            "wait_ms": 0.23357300000270698
+          },
+          {
+            "first_ms": 294.4238519999942,
+            "total_ms": 1844.4203290000019,
+            "tokens": 16,
+            "wait_ms": 0.06671100000232855
+          },
+          {
+            "first_ms": 289.42648299999973,
+            "total_ms": 1838.2040390000043,
+            "tokens": 16,
+            "wait_ms": 0.2580210000076022
+          },
+          {
+            "first_ms": 278.61723999998844,
+            "total_ms": 1800.6614029999923,
+            "tokens": 16,
+            "wait_ms": 0.07745199999931174
+          }
+        ],
+        "p50_first_ms": 294.4238519999942,
+        "p95_first_ms": 302.656553999995,
+        "p50_total_ms": 1637.4510079999852,
+        "p95_total_ms": 1992.0105470000067
+      }
+    }
+  },
+  {
+    "backend": "chat-sse",
+    "unit": "reported completion tokens",
+    "environment": {
+      "model": "HuggingFaceTB/SmolLM2-135M-Instruct",
+      "revision": "12fd25f77366fa6b3b4b768ec3050bf629380bac",
+      "threads_per_request": 1,
+      "platform": "Linux-7.0.0-1020-azure-x86_64-with-glibc2.39",
+      "python": "3.11.18",
+      "torch": "2.8.0+cpu",
+      "transformers": "4.56.2",
+      "logical_cpus": 4,
+      "cpu": "AMD EPYC 9V45 96-Core Processor"
+    },
+    "trial": 3,
+    "config": {
+      "model": "HuggingFaceTB/SmolLM2-135M-Instruct",
+      "prompt": "Write a short paragraph about a rainy day at the library.",
+      "limit": 16,
+      "requests": 24,
+      "parallel": [
+        4
+      ],
+      "max_in_flight": 2
+    },
+    "runs": {
+      "4": {
+        "tokens_per_second": 36.208714918368706,
+        "wall_seconds": 10.60518167699999,
+        "samples": [
+          {
+            "first_ms": 189.60564500000032,
+            "total_ms": 902.929229999998,
+            "tokens": 16,
+            "wait_ms": 0.7375819999992927
+          },
+          {
+            "first_ms": 189.4946919999967,
+            "total_ms": 902.4867399999863,
+            "tokens": 16,
+            "wait_ms": 0.9739839999980404
+          },
+          {
+            "first_ms": 1087.737533000009,
+            "total_ms": 1788.2467180000106,
+            "tokens": 16,
+            "wait_ms": 902.5010020000082
+          },
+          {
+            "first_ms": 1087.078035999994,
+            "total_ms": 1786.288608999996,
+            "tokens": 16,
+            "wait_ms": 901.9697180000037
+          },
+          {
+            "first_ms": 1070.1526159999871,
+            "total_ms": 1772.3491089999898,
+            "tokens": 16,
+            "wait_ms": 884.4103590000003
+          },
+          {
+            "first_ms": 1069.7942230000024,
+            "total_ms": 1772.705982000005,
+            "tokens": 16,
+            "wait_ms": 885.1977500000032
+          },
+          {
+            "first_ms": 1077.5562930000006,
+            "total_ms": 1764.4039529999986,
+            "tokens": 16,
+            "wait_ms": 887.2363770000078
+          },
+          {
+            "first_ms": 1075.3188749999936,
+            "total_ms": 1764.3150369999887,
+            "tokens": 16,
+            "wait_ms": 887.2388199999932
+          },
+          {
+            "first_ms": 1054.7201259999924,
+            "total_ms": 1753.2837640000025,
+            "tokens": 16,
+            "wait_ms": 876.9552290000036
+          },
+          {
+            "first_ms": 1054.145590999994,
+            "total_ms": 1753.1457909999945,
+            "tokens": 16,
+            "wait_ms": 876.775546999994
+          },
+          {
+            "first_ms": 1060.092529000002,
+            "total_ms": 1771.6344210000016,
+            "tokens": 16,
+            "wait_ms": 876.1010959999993
+          },
+          {
+            "first_ms": 1060.3438480000023,
+            "total_ms": 1771.0303120000076,
+            "tokens": 16,
+            "wait_ms": 876.1919640000002
+          },
+          {
+            "first_ms": 1068.258158000006,
+            "total_ms": 1758.7815680000035,
+            "tokens": 16,
+            "wait_ms": 895.0601989999996
+          },
+          {
+            "first_ms": 1067.4141849999899,
+            "total_ms": 1758.517452999996,
+            "tokens": 16,
+            "wait_ms": 894.4818629999958
+          },
+          {
+            "first_ms": 1050.9854020000091,
+            "total_ms": 1777.8040890000143,
+            "tokens": 16,
+            "wait_ms": 863.4582260000059
+          },
+          {
+            "first_ms": 1050.6761929999868,
+            "total_ms": 1777.1351499999782,
+            "tokens": 16,
+            "wait_ms": 863.8311049999885
+          },
+          {
+            "first_ms": 1095.4065189999938,
+            "total_ms": 1789.6753490000065,
+            "tokens": 16,
+            "wait_ms": 913.4108260000033
+          },
+          {
+            "first_ms": 1094.9461049999911,
+            "total_ms": 1789.5504399999993,
+            "tokens": 16,
+            "wait_ms": 913.4135519999944
+          },
+          {
+            "first_ms": 1056.5520290000022,
+            "total_ms": 1745.4807000000017,
+            "tokens": 16,
+            "wait_ms": 876.0554310000117
+          },
+          {
+            "first_ms": 1055.8951350000002,
+            "total_ms": 1745.5101500000012,
+            "tokens": 16,
+            "wait_ms": 875.8612310000018
+          },
+          {
+            "first_ms": 1052.5913250000087,
+            "total_ms": 1750.175291000005,
+            "tokens": 16,
+            "wait_ms": 869.176999000004
+          },
+          {
+            "first_ms": 1052.3827740000088,
+            "total_ms": 1750.408529000012,
+            "tokens": 16,
+            "wait_ms": 869.5363180000015
+          },
+          {
+            "first_ms": 1063.2608589999961,
+            "total_ms": 1757.0264199999883,
+            "tokens": 16,
+            "wait_ms": 880.789314999987
+          },
+          {
+            "first_ms": 1062.7455089999955,
+            "total_ms": 1756.1987630000003,
+            "tokens": 16,
+            "wait_ms": 880.6566199999963
+          }
+        ],
+        "p50_first_ms": 1060.3438480000023,
+        "p95_first_ms": 1094.9461049999911,
+        "p50_total_ms": 1758.7815680000035,
+        "p95_total_ms": 1789.5504399999993
+      }
+    }
+  },
+  {
+    "backend": "chat-sse",
+    "unit": "reported completion tokens",
+    "environment": {
+      "model": "HuggingFaceTB/SmolLM2-135M-Instruct",
+      "revision": "12fd25f77366fa6b3b4b768ec3050bf629380bac",
+      "threads_per_request": 1,
+      "platform": "Linux-7.0.0-1020-azure-x86_64-with-glibc2.39",
+      "python": "3.11.18",
+      "torch": "2.8.0+cpu",
+      "transformers": "4.56.2",
+      "logical_cpus": 4,
+      "cpu": "AMD EPYC 9V45 96-Core Processor"
+    },
+    "trial": 3,
+    "config": {
+      "model": "HuggingFaceTB/SmolLM2-135M-Instruct",
+      "prompt": "Write a short paragraph about a rainy day at the library.",
+      "limit": 16,
+      "requests": 24,
+      "parallel": [
+        4
+      ],
+      "max_in_flight": null
+    },
+    "runs": {
+      "4": {
+        "tokens_per_second": 39.620721538560474,
+        "wall_seconds": 9.691898206000005,
+        "samples": [
+          {
+            "first_ms": 309.60759999999254,
+            "total_ms": 1726.9643739999906,
+            "tokens": 16,
+            "wait_ms": 0.06663699998910033
+          },
+          {
+            "first_ms": 309.23761999999044,
+            "total_ms": 1758.0400749999967,
+            "tokens": 16,
+            "wait_ms": 0.2639549999940982
+          },
+          {
+            "first_ms": 308.96652599999186,
+            "total_ms": 1758.9554850000013,
+            "tokens": 16,
+            "wait_ms": 0.3987189999890006
+          },
+          {
+            "first_ms": 308.8855780000017,
+            "total_ms": 1681.4967309999959,
+            "tokens": 16,
+            "wait_ms": 0.2526030000069568
+          },
+          {
+            "first_ms": 293.0352089999957,
+            "total_ms": 1572.2851289999937,
+            "tokens": 16,
+            "wait_ms": 0.05040199999939432
+          },
+          {
+            "first_ms": 283.91101200000435,
+            "total_ms": 1564.3629560000109,
+            "tokens": 16,
+            "wait_ms": 0.46832400001051155
+          },
+          {
+            "first_ms": 271.9289390000057,
+            "total_ms": 1566.105884999999,
+            "tokens": 16,
+            "wait_ms": 0.041312999996989674
+          },
+          {
+            "first_ms": 270.3864899999928,
+            "total_ms": 1587.9627159999927,
+            "tokens": 16,
+            "wait_ms": 0.13835999999400883
+          },
+          {
+            "first_ms": 284.6971929999995,
+            "total_ms": 1638.0142990000054,
+            "tokens": 16,
+            "wait_ms": 0.06610600000556133
+          },
+          {
+            "first_ms": 279.1954040000064,
+            "total_ms": 1598.7490590000134,
+            "tokens": 16,
+            "wait_ms": 0.15159900000583093
+          },
+          {
+            "first_ms": 272.92859200001374,
+            "total_ms": 1565.8011540000132,
+            "tokens": 16,
+            "wait_ms": 0.662113000004183
+          },
+          {
+            "first_ms": 267.5753680000099,
+            "total_ms": 1612.0718010000132,
+            "tokens": 16,
+            "wait_ms": 0.12171000000193999
+          },
+          {
+            "first_ms": 266.32186700000204,
+            "total_ms": 1559.374390000002,
+            "tokens": 16,
+            "wait_ms": 0.16193100000805316
+          },
+          {
+            "first_ms": 288.29067200000225,
+            "total_ms": 1597.519933000001,
+            "tokens": 16,
+            "wait_ms": 0.22527699999841388
+          },
+          {
+            "first_ms": 287.8427189999968,
+            "total_ms": 1597.6433800000082,
+            "tokens": 16,
+            "wait_ms": 0.061037999998347914
+          },
+          {
+            "first_ms": 262.43626799998765,
+            "total_ms": 1567.6880739999888,
+            "tokens": 16,
+            "wait_ms": 0.8073919999986856
+          },
+          {
+            "first_ms": 286.5920660000114,
+            "total_ms": 1549.9962190000074,
+            "tokens": 16,
+            "wait_ms": 0.0254790000013827
+          },
+          {
+            "first_ms": 290.9754159999949,
+            "total_ms": 1586.2526629999961,
+            "tokens": 16,
+            "wait_ms": 0.20897599999614158
+          },
+          {
+            "first_ms": 297.0523190000023,
+            "total_ms": 1632.0781360000042,
+            "tokens": 16,
+            "wait_ms": 0.06842300000187151
+          },
+          {
+            "first_ms": 257.8915189999975,
+            "total_ms": 1592.4750159999946,
+            "tokens": 16,
+            "wait_ms": 0.04815299999449962
+          },
+          {
+            "first_ms": 276.37042600001394,
+            "total_ms": 1572.5453560000064,
+            "tokens": 16,
+            "wait_ms": 0.07247000000631942
+          },
+          {
+            "first_ms": 274.8507280000183,
+            "total_ms": 1574.2198250000142,
+            "tokens": 16,
+            "wait_ms": 0.14030800001307853
+          },
+          {
+            "first_ms": 255.23681999999326,
+            "total_ms": 1550.2082239999877,
+            "tokens": 16,
+            "wait_ms": 0.06675499999175827
+          },
+          {
+            "first_ms": 252.91432100000577,
+            "total_ms": 1568.2128340000077,
+            "tokens": 16,
+            "wait_ms": 0.02220400000396694
+          }
+        ],
+        "p50_first_ms": 279.1954040000064,
+        "p95_first_ms": 309.23761999999044,
+        "p50_total_ms": 1586.2526629999961,
+        "p95_total_ms": 1758.0400749999967
+      }
+    }
+  },
+  {
+    "backend": "chat-sse",
+    "unit": "reported completion tokens",
+    "environment": {
+      "model": "HuggingFaceTB/SmolLM2-135M-Instruct",
+      "revision": "12fd25f77366fa6b3b4b768ec3050bf629380bac",
+      "threads_per_request": 1,
+      "platform": "Linux-7.0.0-1020-azure-x86_64-with-glibc2.39",
+      "python": "3.11.18",
+      "torch": "2.8.0+cpu",
+      "transformers": "4.56.2",
+      "logical_cpus": 4,
+      "cpu": "AMD EPYC 9V45 96-Core Processor"
+    },
+    "trial": 4,
+    "config": {
+      "model": "HuggingFaceTB/SmolLM2-135M-Instruct",
+      "prompt": "Write a short paragraph about a rainy day at the library.",
+      "limit": 16,
+      "requests": 24,
+      "parallel": [
+        4
+      ],
+      "max_in_flight": null
+    },
+    "runs": {
+      "4": {
+        "tokens_per_second": 41.05420963254135,
+        "wall_seconds": 9.353486607999997,
+        "samples": [
+          {
+            "first_ms": 300.6541889999994,
+            "total_ms": 1597.4317099999948,
+            "tokens": 16,
+            "wait_ms": 0.06449699999677705
+          },
+          {
+            "first_ms": 321.50840100000266,
+            "total_ms": 1621.8500519999993,
+            "tokens": 16,
+            "wait_ms": 0.07573900001034417
+          },
+          {
+            "first_ms": 299.2122120000005,
+            "total_ms": 1624.2774060000042,
+            "tokens": 16,
+            "wait_ms": 0.09629000000188626
+          },
+          {
+            "first_ms": 295.79113799999845,
+            "total_ms": 1574.0946649999896,
+            "tokens": 16,
+            "wait_ms": 0.25486500000226897
+          },
+          {
+            "first_ms": 283.050369999998,
+            "total_ms": 1577.8707949999957,
+            "tokens": 16,
+            "wait_ms": 0.11330499999928634
+          },
+          {
+            "first_ms": 282.1467339999941,
+            "total_ms": 1614.989354000002,
+            "tokens": 16,
+            "wait_ms": 0.2958219999982248
+          },
+          {
+            "first_ms": 262.0400880000062,
+            "total_ms": 1661.5763430000072,
+            "tokens": 16,
+            "wait_ms": 1.2322050000079798
+          },
+          {
+            "first_ms": 264.78299800000116,
+            "total_ms": 1660.0862869999987,
+            "tokens": 16,
+            "wait_ms": 0.14122299999996812
+          },
+          {
+            "first_ms": 273.0648389999999,
+            "total_ms": 1463.2225079999869,
+            "tokens": 16,
+            "wait_ms": 0.10111299999948642
+          },
+          {
+            "first_ms": 280.03537699999015,
+            "total_ms": 1481.193972,
+            "tokens": 16,
+            "wait_ms": 0.28337799999178515
+          },
+          {
+            "first_ms": 272.3124089999942,
+            "total_ms": 1549.6317610000006,
+            "tokens": 16,
+            "wait_ms": 0.2037080000008018
+          },
+          {
+            "first_ms": 280.6822860000153,
+            "total_ms": 1551.6130740000167,
+            "tokens": 16,
+            "wait_ms": 0.3354770000072449
+          },
+          {
+            "first_ms": 268.3779639999955,
+            "total_ms": 1493.6512879999952,
+            "tokens": 16,
+            "wait_ms": 0.10203400000818874
+          },
+          {
+            "first_ms": 262.0321710000155,
+            "total_ms": 1568.770642000004,
+            "tokens": 16,
+            "wait_ms": 0.1972549999891271
+          },
+          {
+            "first_ms": 297.4332439999898,
+            "total_ms": 1654.086210999992,
+            "tokens": 16,
+            "wait_ms": 0.0862649999930909
+          },
+          {
+            "first_ms": 294.9681979999923,
+            "total_ms": 1667.31389200001,
+            "tokens": 16,
+            "wait_ms": 1.5091740000059417
+          },
+          {
+            "first_ms": 271.40478900000176,
+            "total_ms": 1446.5526150000017,
+            "tokens": 16,
+            "wait_ms": 0.17703800000390402
+          },
+          {
+            "first_ms": 278.9002249999726,
+            "total_ms": 1478.8052689999915,
+            "tokens": 16,
+            "wait_ms": 0.02889399999617126
+          },
+          {
+            "first_ms": 276.71312800001147,
+            "total_ms": 1475.1063230000057,
+            "tokens": 16,
+            "wait_ms": 0.1928960000157076
+          },
+          {
+            "first_ms": 276.7162530000178,
+            "total_ms": 1481.5347000000259,
+            "tokens": 16,
+            "wait_ms": 0.09200400000963782
+          },
+          {
+            "first_ms": 282.2351520000268,
+            "total_ms": 1485.1522650000106,
+            "tokens": 16,
+            "wait_ms": 0.1726670000152808
+          },
+          {
+            "first_ms": 271.6887040000131,
+            "total_ms": 1441.479863000012,
+            "tokens": 16,
+            "wait_ms": 0.19196100001295235
+          },
+          {
+            "first_ms": 261.628265999974,
+            "total_ms": 1337.132213999979,
+            "tokens": 16,
+            "wait_ms": 0.16705699999874923
+          },
+          {
+            "first_ms": 264.62579699997946,
+            "total_ms": 1365.7437960000038,
+            "tokens": 16,
+            "wait_ms": 0.03689599998324411
+          }
+        ],
+        "p50_first_ms": 276.7162530000178,
+        "p95_first_ms": 300.6541889999994,
+        "p50_total_ms": 1549.6317610000006,
+        "p95_total_ms": 1661.5763430000072
+      }
+    }
+  },
+  {
+    "backend": "chat-sse",
+    "unit": "reported completion tokens",
+    "environment": {
+      "model": "HuggingFaceTB/SmolLM2-135M-Instruct",
+      "revision": "12fd25f77366fa6b3b4b768ec3050bf629380bac",
+      "threads_per_request": 1,
+      "platform": "Linux-7.0.0-1020-azure-x86_64-with-glibc2.39",
+      "python": "3.11.18",
+      "torch": "2.8.0+cpu",
+      "transformers": "4.56.2",
+      "logical_cpus": 4,
+      "cpu": "AMD EPYC 9V45 96-Core Processor"
+    },
+    "trial": 4,
+    "config": {
+      "model": "HuggingFaceTB/SmolLM2-135M-Instruct",
+      "prompt": "Write a short paragraph about a rainy day at the library.",
+      "limit": 16,
+      "requests": 24,
+      "parallel": [
+        4
+      ],
+      "max_in_flight": 2
+    },
+    "runs": {
+      "4": {
+        "tokens_per_second": 36.78149539472387,
+        "wall_seconds": 10.440032301000002,
+        "samples": [
+          {
+            "first_ms": 181.5836129999866,
+            "total_ms": 880.0320729999669,
+            "tokens": 16,
+            "wait_ms": 0.02191799998740862
+          },
+          {
+            "first_ms": 180.81941199997686,
+            "total_ms": 879.1005029999894,
+            "tokens": 16,
+            "wait_ms": 0.03931399999146379
+          },
+          {
+            "first_ms": 1060.5615859999773,
+            "total_ms": 1752.4291539999695,
+            "tokens": 16,
+            "wait_ms": 878.4660529999826
+          },
+          {
+            "first_ms": 1060.164020000002,
+            "total_ms": 1751.6454590000023,
+            "tokens": 16,
+            "wait_ms": 878.8453919999881
+          },
+          {
+            "first_ms": 1060.7883790000017,
+            "total_ms": 1755.052911000007,
+            "tokens": 16,
+            "wait_ms": 873.245130000015
+          },
+          {
+            "first_ms": 1059.5760699999914,
+            "total_ms": 1753.4301750000054,
+            "tokens": 16,
+            "wait_ms": 872.5694080000039
+          },
+          {
+            "first_ms": 1058.1854620000115,
+            "total_ms": 1740.9924470000249,
+            "tokens": 16,
+            "wait_ms": 881.0371600000053
+          },
+          {
+            "first_ms": 1057.4525119999976,
+            "total_ms": 1741.0020599999996,
+            "tokens": 16,
+            "wait_ms": 881.030528999986
+          },
+          {
+            "first_ms": 1034.376533999989,
+            "total_ms": 1742.6346469999885,
+            "tokens": 16,
+            "wait_ms": 859.7236660000078
+          },
+          {
+            "first_ms": 1034.0549289999785,
+            "total_ms": 1742.8218109999705,
+            "tokens": 16,
+            "wait_ms": 859.7980289999896
+          },
+          {
+            "first_ms": 1062.4624659999995,
+            "total_ms": 1749.1676699999914,
+            "tokens": 16,
+            "wait_ms": 882.6339350000012
+          },
+          {
+            "first_ms": 1062.2604669999873,
+            "total_ms": 1749.1565249999894,
+            "tokens": 16,
+            "wait_ms": 882.9162929999939
+          },
+          {
+            "first_ms": 1039.1860320000035,
+            "total_ms": 1721.9039219999956,
+            "tokens": 16,
+            "wait_ms": 866.3150550000012
+          },
+          {
+            "first_ms": 1038.7850199999775,
+            "total_ms": 1721.2135519999947,
+            "tokens": 16,
+            "wait_ms": 866.1116769999921
+          },
+          {
+            "first_ms": 1037.0652109999696,
+            "total_ms": 1721.1229689999925,
+            "tokens": 16,
+            "wait_ms": 854.9729039999932
+          },
+          {
+            "first_ms": 1036.589876999983,
+            "total_ms": 1721.0071799999866,
+            "tokens": 16,
+            "wait_ms": 854.7979309999789
+          },
+          {
+            "first_ms": 1038.5110549999865,
+            "total_ms": 1727.8827649999755,
+            "tokens": 16,
+            "wait_ms": 865.8461149999823
+          },
+          {
+            "first_ms": 1038.5078859999908,
+            "total_ms": 1728.2035960000144,
+            "tokens": 16,
+            "wait_ms": 866.023073000008
+          },
+          {
+            "first_ms": 1041.232674000014,
+            "total_ms": 1733.175689999996,
+            "tokens": 16,
+            "wait_ms": 861.1814700000195
+          },
+          {
+            "first_ms": 1041.418589000017,
+            "total_ms": 1732.6137090000202,
+            "tokens": 16,
+            "wait_ms": 861.3692290000188
+          },
+          {
+            "first_ms": 1061.5889110000296,
+            "total_ms": 1752.4955640000144,
+            "tokens": 16,
+            "wait_ms": 871.4244970000209
+          },
+          {
+            "first_ms": 1061.2636939999902,
+            "total_ms": 1751.9456179999793,
+            "tokens": 16,
+            "wait_ms": 871.4936419999901
+          },
+          {
+            "first_ms": 1055.0787380000202,
+            "total_ms": 1739.5873789999996,
+            "tokens": 16,
+            "wait_ms": 880.2158820000159
+          },
+          {
+            "first_ms": 1054.3868419999853,
+            "total_ms": 1739.897171999985,
+            "tokens": 16,
+            "wait_ms": 880.3742460000024
+          }
+        ],
+        "p50_first_ms": 1041.418589000017,
+        "p95_first_ms": 1062.2604669999873,
+        "p50_total_ms": 1739.897171999985,
+        "p95_total_ms": 1753.4301750000054
+      }
+    }
+  }
+]

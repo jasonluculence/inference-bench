@@ -4,6 +4,21 @@ Compare client-observed streaming latency and throughput at multiple concurrency
 
 The workspace opens with no data selected. Use **New benchmark** with a configured local endpoint, **Load baseline** with a CLI file or **Open run** for a stored capture. Choose a second run to compare matched workloads. Changing the model is allowed. Changing the prompt, concurrency levels, output limit or request count is rejected.
 
+## The cost of waiting for an inference slot
+
+Choose an optional active request cap in the dashboard or pass `--max-in-flight 2` to the CLI. Concurrency is the number of closed-loop clients. Each client's first-content and completion time includes its wait for a service slot. The table exposes that wait separately. Leaving the cap blank preserves the original concurrency. The report explorer can enforce both p95 first-content and completion budgets. For repeated runs use `python trials.py --budget 2000 --first-budget 500` followed by the report paths. Mixing caps in one aggregate is rejected.
+
+Four paired CPU trials compared four clients with and without a cap. Each condition had 24 measured requests per trial plus four warmups, with order counterbalanced. These are medians across trials on a four-vCPU AMD EPYC 9V45 runner.
+
+| Active limit | Tokens/s | p95 first content | p95 completion |
+|---|---:|---:|---:|
+| No extra limit | 37.91 | 306 ms | 1,875 ms |
+| Two | 36.23 | 1,089 ms | 1,788 ms |
+
+The cap slightly reduced median tail completion time while substantially delaying visible content. Leave it off for this interactive workload. The older two-client result below did not include two more clients waiting for service. Use the manual measure job to repeat this experiment with the pinned model, fixed prompt and 16-token limit. The raw file is an array of eight reports, ordered by execution.
+
+[Raw measurements](results/reliability.json) · [measurement job](https://github.com/jasonluculence/inference-bench/actions/runs/50982192495) · [source](https://github.com/jasonluculence/inference-bench/tree/aa300797c0f48cda5934a8d696716745a28e6d3a)
+
 ## When more concurrency slowed the model down
 
 [Three CPU trials](https://github.com/jasonluculence/inference-bench/actions/runs/50867848089) measured SmolLM2-135M-Instruct on a four-vCPU Intel Xeon 6973P-C runner. Two concurrent requests delivered the highest throughput in every trial. Four increased completion latency and reduced throughput. The experiment cannot identify a hardware bottleneck on its own.

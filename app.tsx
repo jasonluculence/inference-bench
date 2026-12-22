@@ -7,9 +7,10 @@ type Row = {
   p95_first_ms: number;
   p95_total_ms: number;
   tokens_per_second: number;
-  samples: { first_ms: number; total_ms: number; tokens: number }[];
+  samples: { wait_ms?: number | null; first_ms: number; total_ms: number; tokens: number }[];
 };
 type Report = {
+  max_in_flight?: number | null;
   model: string | null;
   unit: string;
   requests: number;
@@ -41,6 +42,7 @@ function App() {
   const [history, setHistory] = useState<History>({ port: null, items: [] });
   const [selected, pickRun] = useState("");
   const [source, label] = useState("");
+  const [firstBudget, setFirstBudget] = useState("");
   const [budget, setBudget] = useState("1500");
   const [requests, setRequests] = useState(5);
   const [levels, setLevels] = useState("1, 2");
@@ -117,6 +119,7 @@ function App() {
         prompt: fields.get("prompt"),
         model: fields.get("model"),
         limit: Number(fields.get("limit")),
+        max_in_flight: fields.get("cap") ? Number(fields.get("cap")) : null,
         parallel,
         requests,
       });
@@ -139,7 +142,7 @@ function App() {
         : "tok/s"
       : "ms";
   const eligible = groups
-    .filter((k) => (b || a)!.runs[k].p95_total_ms <= Number(budget))
+    .filter((k) => (b || a)!.runs[k].p95_total_ms <= Number(budget) && (!firstBudget || (b || a)!.runs[k].p95_first_ms <= Number(firstBudget)))
     .sort(
       (x, y) =>
         (b || a)!.runs[y].tokens_per_second -
@@ -257,6 +260,10 @@ function App() {
                   />
                 </label>
               </div>
+              <label>
+                Active request cap (optional)
+                <input type="number" name="cap" min="1" max="8" placeholder="No additional limit" />
+              </label>
               <label>
                 Concurrency levels
                 <input
@@ -392,7 +399,10 @@ function App() {
                   onChange={(e) => setBudget(e.target.value)}
                 />
               </label>
-              {Number(budget) < 1 ? (
+              <label>First content budget (ms)
+                <input type="number" min="1" placeholder="Optional" value={firstBudget} onChange={e=>setFirstBudget(e.target.value)} />
+              </label>
+              {Number(budget) < 1 || (firstBudget && Number(firstBudget)<1) ? (
                 <span>Enter a positive budget.</span>
               ) : eligible.length ? (
                 <button onClick={() => pick(eligible[0])}>
@@ -403,7 +413,7 @@ function App() {
               )}
             </div>
             <p>
-              Uses {b ? "candidate" : "baseline"} p95 completion time.{" "}
+              Uses {b ? "candidate" : "baseline"} p95 latency including queue wait when capped.{" "}
               {a.requests < 20
                 ? "With fewer than 20 requests per level, p95 is the slowest request."
                 : "Recheck the selected level on repeated runs."}
@@ -425,9 +435,9 @@ function App() {
               </div>
             </div>
             <div className="row">
-              <span className="tag">Baseline · {a.model || "Demo"}</span>
+              <span className="tag">Baseline · {a.model || "Demo"} · cap {a.max_in_flight ?? "off"}</span>
               {b && (
-                <span className="tag ok">Candidate · {b.model || "Demo"}</span>
+                <span className="tag ok">Candidate · {b.model || "Demo"} · cap {b.max_in_flight ?? "off"}</span>
               )}
             </div>
             {groups.map((k) => (
@@ -480,12 +490,12 @@ function App() {
                 <thead>
                   <tr>
                     <th>#</th>
-                    <th>First content</th>
+                    <th>Queue</th><th>First content</th>
                     <th>Total</th>
                     <th>Output units</th>
                     {candidate && (
                       <>
-                        <th>Candidate first</th>
+                        <th>Candidate queue</th><th>Candidate first</th>
                         <th>Candidate total</th>
                         <th>Candidate units</th>
                       </>
@@ -500,7 +510,7 @@ function App() {
                         (v, j) =>
                           v && (
                             <React.Fragment key={j}>
-                              <td>{fmt(v.first_ms)}</td>
+                              <td>{v.wait_ms==null?"—":fmt(v.wait_ms)}</td><td>{fmt(v.first_ms)}</td>
                               <td>{fmt(v.total_ms)}</td>
                               <td>{v.tokens}</td>
                             </React.Fragment>

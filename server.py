@@ -19,12 +19,15 @@ from bench import summarize
 
 class Sample(BaseModel):
     model_config = ConfigDict(allow_inf_nan=False, strict=True)
+    wait_ms: float | None = Field(default=None, ge=0)
     first_ms: float = Field(ge=0, le=86400000)
     total_ms: float = Field(ge=0, le=86400000)
     tokens: int = Field(gt=0, le=10000000)
 
     @model_validator(mode="after")
     def order(self):
+        if self.wait_ms is not None and self.wait_ms > self.first_ms:
+            raise ValueError("Queue wait exceeds first content latency")
         if self.first_ms > self.total_ms:
             raise ValueError("First content after completion")
         return self
@@ -36,6 +39,7 @@ class Group(BaseModel):
 
 
 class Config(BaseModel):
+    max_in_flight: int | None = Field(default=None,ge=1,strict=True)
     prompt: str
     limit: int = Field(gt=0)
     model: str | None = None
@@ -53,6 +57,8 @@ class Report(BaseModel):
 def checked(report):
     cfg = report.config
     demo = report.backend == "character-bigram-demo"
+    if cfg.max_in_flight and any(s.wait_ms is None for group in report.runs.values() for s in group.samples):
+        raise ValueError("Limited runs must include queue wait")
     if demo != (report.unit == "characters") or demo == bool(cfg.model):
         raise ValueError("Inconsistent backend, model and units")
     if (
@@ -74,6 +80,7 @@ def checked(report):
         backend=report.backend,
         unit=report.unit,
         model=cfg.model,
+        max_in_flight=cfg.max_in_flight,
         requests=cfg.requests,
         runs=result,
     )
@@ -101,6 +108,7 @@ def compare(data: Comparison):
 
 
 class Workload(BaseModel):
+    max_in_flight: int | None = Field(default=None,ge=1,le=8)
     model_config = ConfigDict(extra="forbid", strict=True)
     model: str = Field(min_length=1, max_length=160, pattern=r"\S")
     prompt: str = Field(min_length=1, max_length=8000, pattern=r"\S")
@@ -181,12 +189,18 @@ async def request_once(client, body):
     raise ValueError("Truncated stream")
 
 
-async def measure_group(client, payload, parallel, requests):
+async def measure_group(client, payload, parallel, requests, max_in_flight=None):
+    service = asyncio.Semaphore(min(parallel, max_in_flight or parallel))
     slots = asyncio.Semaphore(parallel)
 
     async def one():
         async with slots:
-            return await request_once(client,payload)
+            entered = time.perf_counter()
+            async with service:
+                wait = (time.perf_counter() - entered)*1000
+                row = await request_once(client,payload)
+                return dict(row, wait_ms=wait, first_ms=row["first_ms"]+wait,
+                            total_ms=row["total_ms"]+wait)
 
     async def batch(count):
         async with asyncio.TaskGroup() as group:
@@ -220,7 +234,7 @@ async def measure_service(config:Workload):
                 follow_redirects=False, trust_env=False
             ) as client:
                 for level in config.parallel:
-                    runs[str(level)] = await measure_group(client,body,level,config.requests)
+                    runs[str(level)] = await measure_group(client,body,level,config.requests,config.max_in_flight)
         except TimeoutError as exc:
             raise HTTPException(504,"Three-minute limit reached. No report saved.") from exc
         except ExceptionGroup as exc:

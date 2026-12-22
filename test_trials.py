@@ -18,3 +18,13 @@ class Trials(TestCase):
         self.data[1]["config"]["model"]="another"
         with self.assertRaises(ValueError):
             aggregate(self.data,1500)
+
+    def test_first_content_is_independent(self):
+        self.assertIsNone(aggregate(self.data,3000,100)["choice"])
+        self.assertEqual(aggregate(self.data,3000,180)["choice"],"1")
+
+    def test_caps_are_distinct(self):
+        trials=json.loads(Path("results/reliability.json").read_text())
+        with self.assertRaises(ValueError):
+            aggregate(trials,3000)
+        self.assertIsNone(aggregate([t for t in trials if t["config"]["max_in_flight"]],3000,500)["choice"])

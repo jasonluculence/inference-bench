@@ -11,6 +11,7 @@ test("measure, persist, compare and reject mismatched inputs", async ({
     .fill("Test streaming protocol");
   await page.getByLabel("Requests per level").fill("2");
   await expect(page.getByText(/7 calls including warmups/)).toBeVisible();
+  await page.getByLabel("Active request cap").fill("1");
   await page.getByText("Run benchmark").click();
   await expect(page.getByText("Concurrency sweep")).toBeVisible({
     timeout: 15000,
@@ -63,6 +64,9 @@ test("choose a measured level using a completion budget", async ({ page }) => {
     .getByRole("button", { name: /Best throughput within budget · 2×/ })
     .click();
   await expect(page.getByText("Request samples · 2×")).toBeVisible();
+  await page.getByLabel("First content budget").fill("100");
+  await expect(page.getByText(/No tested level/)).toBeVisible();
+  await page.getByLabel("First content budget").fill("");
   await page.getByLabel("Completion budget").fill("950");
   await expect(
     page.getByText(/Best throughput within budget · 1×/),
