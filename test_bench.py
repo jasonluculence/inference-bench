@@ -37,3 +37,25 @@ class Metrics(unittest.TestCase):
         rows = run(lambda: model.generate("a", 15), 2, 8)["samples"]
         self.assertEqual(len(rows), 8)
         self.assertTrue(all(r["tokens"] == 15 for r in rows))
+
+
+    def test_cap_includes_wait(self):
+        import threading, time
+        lock=threading.Lock()
+        active=peak=0
+        def generate():
+            nonlocal active,peak
+            with lock:
+                active+=1
+                peak=max(active,peak)
+            time.sleep(.01)
+            yield "ok"
+            yield 1
+            with lock:
+                active-=1
+        rows=run(generate,4,16,1)["samples"]
+        self.assertEqual(peak,1)
+        self.assertTrue(all(0<=r["wait_ms"]<=r["first_ms"]<=r["total_ms"] for r in rows))
+        self.assertTrue(any(r["wait_ms"]>=5 for r in rows))
+        with self.assertRaises(ValueError):
+            run(generate,4,8,0)

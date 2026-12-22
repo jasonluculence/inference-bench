@@ -102,11 +102,27 @@ def summarize(rows, elapsed):
     return result
 
 
-def run(source, parallel, requests):
-    with ThreadPoolExecutor(parallel) as pool:
-        list(pool.map(lambda _: measure(source), range(parallel)))
+def run(source, parallel, requests, max_in_flight=None):
+    """Closed-loop clients. A FIFO executor caps service concurrency without hiding wait."""
+    if not 1 <= parallel <= requests or (max_in_flight is not None and max_in_flight < 1):
+        raise ValueError("Invalid concurrency")
+    cap = min(parallel, max_in_flight or parallel)
+
+    def dispatch(entered):
+        wait_ms = (time.perf_counter() - entered) * 1000
+        result = measure(source)
+        result["wait_ms"] = wait_ms
+        for field in ("first_ms", "total_ms"):
+            result[field] += wait_ms
+        return result
+
+    with ThreadPoolExecutor(cap) as service, ThreadPoolExecutor(parallel) as clients:
+        def send(_):
+            return service.submit(dispatch, time.perf_counter()).result()
+
+        list(clients.map(send, range(parallel)))
         start = time.perf_counter()
-        rows = list(pool.map(lambda _: measure(source), range(requests)))
+        rows = list(clients.map(send, range(requests)))
         return summarize(rows, time.perf_counter() - start)
 
 
@@ -120,7 +136,10 @@ if __name__ == "__main__":
     parser.add_argument("--parallel", type=int, nargs="+", default=[1, 4])
     parser.add_argument("--limit", type=int, default=128)
     parser.add_argument("--prompt", default="Describe a walk along the river.")
+    parser.add_argument("--max-in-flight",type=int, help="Limit active requests. Timings include queue wait.")
     args = parser.parse_args()
+    if args.max_in_flight is not None and args.max_in_flight < 1:
+        parser.error("Provide a positive cap")
     if min(args.requests, args.limit, *args.parallel) < 1 or not args.prompt:
         parser.error("Need positive counts and nonempty prompt")
     if len(set(args.parallel)) != len(args.parallel) or max(args.parallel) > args.requests:
@@ -141,7 +160,7 @@ if __name__ == "__main__":
                 "system": platform.system(),
                 "machine": platform.machine(),
                 "config": vars(args),
-                "runs": {p: run(generate, p, args.requests) for p in args.parallel},
+                "runs": {p: run(generate, p, args.requests, args.max_in_flight) for p in args.parallel},
             },
             indent=2,
         )
